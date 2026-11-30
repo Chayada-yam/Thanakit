@@ -465,8 +465,8 @@ $('sign').textContent=CFG.from;
 $('prog').innerHTML='<i>❤</i>'.repeat(STAGES.length);prog();
 if(!RM)$('bgh').innerHTML=Array.from({length:14},(_,i)=>`<i style="left:${(i*7.3+Math.random()*5)%100}%;font-size:${14+Math.random()*22}px;animation-duration:${14+Math.random()*14}s;animation-delay:${-Math.random()*25}s">❤</i>`).join('');
 $('certName').textContent='ไออ้วน';
-$('certTitle').textContent=`แฟนดีเด่นประจำปี ${new Date().getFullYear()+543}`;
-$('certDate').textContent=new Date().toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
+$('certTitle').textContent=`แฟนดีเด่นประจำปี ${new Date((CFG.birthday||'')+'T12:00:00+07:00').getFullYear()+543}`;
+$('certDate').textContent=new Date((CFG.birthday||'')+'T12:00:00+07:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'});
 
 /* birthday wait */
 if(CFG.birthday&&location.hash!=='#test'){
