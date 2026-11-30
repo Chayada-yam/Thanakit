@@ -686,9 +686,8 @@ const putCards=()=>[...$('deck').children].forEach((c,k)=>{const p=SLOT(slots[k]
 function startDeck(){
   const base=[];for(let k=0;k<6;k++)base.push(CFG.prizes[k%CFG.prizes.length]);
   cardVals=base.sort(()=>Math.random()-.5);slots=[0,1,2,3,4,5];
-  $('deck').innerHTML=cardVals.map((v,k)=>`<button class="pc" data-k="${k}" aria-label="ไพ่"><span class="bk">❤</span><span class="fr">${baht(v)}<small>บาท</small></span></button>`).join('');
-  putCards();$('cHint').textContent='ดูราคาให้ดีนะ เดี๋ยวจะสลับไพ่แล้ว 👀';
-  setTimeout(()=>{[...$('deck').children].forEach(c=>c.classList.add('down'));$('cHint').textContent='กำลังสลับไพ่… 🔀'},2200);
+  $('deck').innerHTML=cardVals.map((v,k)=>`<button class="pc down" data-k="${k}" aria-label="ไพ่"><span class="bk">❤</span><span class="fr">${baht(v)}<small>บาท</small></span></button>`).join('');
+  putCards();$('cHint').textContent='กำลังสลับไพ่… 🔀';
   let n=0;
   setTimeout(()=>{$('deck').classList.add('mix');
     const step=()=>{
@@ -696,7 +695,7 @@ function startDeck(){
       [slots[a],slots[b]]=[slots[b],slots[a]];putCards();buzz(8);
       if(++n<10)setTimeout(step,360);else setTimeout(()=>{$('deck').classList.remove('mix');ready=true;$('cHint').textContent='เลือกไพ่ 1 ใบ แล้วขูดดูว่าได้เท่าไหร่ ✨'},420);
     };step();
-  },3000);
+  },700);
 }
 $('deck').addEventListener('click',e=>{
   const c=e.target.closest('.pc');if(!c||picked||!ready)return;picked=true;buzz(40);
