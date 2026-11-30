@@ -44,8 +44,10 @@ button:active{transform:scale(.94)}
 .sec{background:linear-gradient(135deg,#e9e0ff,#d9efff);color:#6b4b9a}
 .link{background:none;font-size:16px;text-decoration:underline;min-height:44px;color:var(--ink);opacity:.7}
 .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:18px;position:relative;min-height:120px}
-#btnRow{min-height:200px;align-items:center}
-.no{transition:transform .25s,left .25s,top .25s}.no.run{position:absolute}
+#btnRow{min-height:170px;align-items:center}
+#yes{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+#count{min-height:3.2em}
+.no{transition:transform .25s,left .22s,top .22s}.no.run{position:fixed;z-index:20;margin:0}
 .meter{height:22px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #ffd1e3;overflow:hidden;margin:18px 0 6px}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb3cf,#ff6fa8,#c08bff);border-radius:inherit;transition:width .3s}
 .pop{animation:pop .5s ease-out}@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:none;opacity:1}}
@@ -329,7 +331,7 @@ background:radial-gradient(circle at 35% 30%,#ff9cc2,#e0407f);box-shadow:0 0 0 4
       <button class="sec no" id="no">ไม่รัก</button>
     </div>
     <div class="meter"><i id="bar"></i></div>
-    <div class="count" id="count">กดรักให้ครบ 20 ครั้ง ไปด่านต่อไป</div>
+    <div class="count" id="count">กดรักให้ครบ 5 ครั้ง ไปด่านต่อไป</div>
   </section>
 
 
@@ -431,7 +433,7 @@ const CFG={
   together:"2023-02-26",
   birthday:"2026-12-10",
   code:"260266",
-  goal:20,
+  goal:5,
   prizes:[500,700,1000],
   photos:["photos/1.jpg", "photos/2.jpg", "photos/3.jpg", "photos/5.jpg", "photos/6.jpg", "photos/7.jpg", "photos/8.jpg"],
   letter:"สุขสันต์วันเกิดนะอ้วน 🎂\n\nขอบคุณที่อยู่ด้วยกันทุกเทศกาล และขอบคุณสำหรับทุกอย่างจริงๆ\nขอให้ปีนี้มีความสุข สุขภาพแข็งแรง ได้ทุกอย่างที่หวัง\nเค้าจะอยู่ข้างๆ อ้วนแบบนี้ไปทุกเทศกาลเลยนะ\n\nรักนะ 💖",
@@ -598,24 +600,26 @@ $('yes').addEventListener('click',e=>{
   const r=e.currentTarget.getBoundingClientRect();hearts(r.left+r.width/2,r.top,Math.min(3+loves,12));
   $('bar').style.width=Math.min(100,loves/CFG.goal*100)+'%';
   if(loves<CFG.goal)$('count').textContent=`${msgs[loves%msgs.length]} · ${loves}/${CFG.goal}`;
-  else if(!quizOpen){quizOpen=true;$('count').textContent='หัวใจเต็มแล้ว! ด่านต่อไปคือเกมจับคู่ 🃏';confetti();setTimeout(openMatch,500)}
+  else if(!quizOpen){quizOpen=true;no.style.display='none';$('count').textContent='หัวใจเต็มแล้ว! ด่านต่อไปคือเกมจับคู่ 🃏';confetti();setTimeout(openMatch,500)}
   else $('count').textContent=`บอกรักไปแล้ว ${loves} ครั้ง 💗`;
 });
 const no=$('no'),row=$('btnRow');let dodges=0;
 const tease=['จะกดไม่รักจริงเหรอ 🥺','หนีแล้วว แตะไม่โดนหรอก','คิดดีๆ นะ','ไม่มีทางเลือกอื่นแล้ว กดรักสิ','ยอมแพ้เถอะ 😆'];
 const dodge=e=>{
-  e.preventDefault();dodges++;buzz(20);
-  const W=Math.max(row.clientWidth-no.offsetWidth,0),H=Math.max(row.clientHeight-no.offsetHeight,0);
-  const y=$('yes'),yl=y.offsetLeft,yt=y.offsetTop,yw=y.offsetWidth,yh=y.offsetHeight;
-  const cl=no.classList.contains('run')?no.offsetLeft:-999,ct=no.classList.contains('run')?no.offsetTop:-999;
-  let L=0,T=0;
-  for(let k=0;k<30;k++){
-    L=Math.random()*W;T=Math.random()*H;
-    const hitYes=L<yl+yw+8&&L+no.offsetWidth>yl-8&&T<yt+yh+8&&T+no.offsetHeight>yt-8;
-    const far=Math.hypot(L-cl,T-ct)>80;
-    if(!hitYes&&far)break;
+  e.preventDefault();if(no.style.display==='none')return;dodges++;buzz(20);
+  const y=$('yes');
+  const ts=Math.min(1+dodges*.12,1.9);y.style.transform=`scale(${ts})`;
+  no.style.transform=`scale(${Math.max(1-dodges*.08,.45)})`;
+  if(!no.classList.contains('run')){const r0=no.getBoundingClientRect();no.classList.add('run');document.body.appendChild(no);no.style.left=r0.left+'px';no.style.top=r0.top+'px';void no.offsetWidth}
+  const vw=innerWidth,vh=innerHeight,nw=no.offsetWidth,nh=no.offsetHeight,yb=y.getBoundingClientRect(),cr=no.getBoundingClientRect();
+  const ycx=yb.left+yb.width/2,ycy=yb.top+yb.height/2,hw=y.offsetWidth*ts/2,hh=y.offsetHeight*ts/2,yr={left:ycx-hw,right:ycx+hw,top:ycy-hh,bottom:ycy+hh,width:hw*2,height:hh*2};
+  const bands=[[60,yr.top-nh-16],[yr.bottom+16,vh-nh-70]].filter(([a,b])=>b>a);
+  let L=0,T=60;
+  for(let k=0;k<50;k++){
+    const bd=bands.length?bands[Math.random()*bands.length|0]:[60,60];
+    L=10+Math.random()*Math.max(vw-nw-20,0);T=bd[0]+Math.random()*(bd[1]-bd[0]);
+    if(Math.hypot(L-cr.left,T-cr.top)>120)break;
   }
-  if(!no.classList.contains('run')){y.style.position='absolute';y.style.left=yl+'px';y.style.top=yt+'px';no.classList.add('run')}
   no.style.left=L+'px';no.style.top=T+'px';
   $('count').textContent=tease[dodges%tease.length];
 };
