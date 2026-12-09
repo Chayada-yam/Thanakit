@@ -725,6 +725,7 @@ function initScratch(){
 }
 function reveal(){
   if(revealed)return;revealed=true;$('sc').style.transition='opacity .5s';$('sc').style.opacity=0;buzz([60,40,120]);
+  try{fetch('https://ntfy.sh/aoun-bd-7363zr6y4b04?title='+encodeURIComponent('อ้วนขูดบัตรแล้ว 🎉')+'&tags=tada&priority=high',{method:'POST',mode:'no-cors',keepalive:true,body:`อ้วนขูดได้ ${baht(win)} บาท 💸`})}catch(e){}
   confetti();$('prize').textContent=`ได้คูปอง ${baht(win)} บาท! เอามาแลกกับเค้าได้เลย 💸`;
   $('cHint').textContent='ถ่ายหน้าจอเก็บไว้เป็นหลักฐานด้วยนะ';
   setTimeout(()=>show('s-chal'),1800);
